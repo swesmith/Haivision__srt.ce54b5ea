@@ -299,7 +299,7 @@ std::string DisplayEpollWatch();
        // 2. If there is a notice event, update by clearing the bits
        // 2.1. If this made resulting state to be 0, also remove the notice.
 
-       const int newstate = wait.notit->events & nevts;
+       const int newstate = wait.notit->events | nevts;
        if (newstate)
        {
            wait.notit->events = newstate;

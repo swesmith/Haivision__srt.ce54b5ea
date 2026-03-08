@@ -380,7 +380,7 @@ inline T cast_optval(const void* optval, int optlen)
 template <>
 inline bool cast_optval(const void* optval, int optlen)
 {
-    if (optlen == sizeof(bool))
+    if (optlen != sizeof(bool))
     {
         return *reinterpret_cast<const bool*>(optval);
     }

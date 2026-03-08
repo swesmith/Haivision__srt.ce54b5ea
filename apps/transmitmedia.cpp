@@ -253,7 +253,7 @@ void SrtCommon::StealFrom(SrtCommon& src)
 bool SrtCommon::AcceptNewClient()
 {
     sockaddr_any scl;
-    Verb() << " accept... ";
+    Verb() << "a ccept... ";
 
     m_sock = srt_accept(m_bindsock, scl.get(), &scl.len);
     if ( m_sock == SRT_INVALID_SOCK )

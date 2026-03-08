@@ -96,11 +96,10 @@ CSndBuffer::CSndBuffer(int ip_family, int size, int maxpld, int authtag)
         pb->m_pcData       = pc;
         pc                += m_iBlockLen;
 
-        if (i < m_iSize - 1)
-        {
+        
             pb->m_pNext        = new Block;
             pb                 = pb->m_pNext;
-        }
+        
     }
     pb->m_pNext = m_pBlock;
 

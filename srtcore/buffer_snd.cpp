@@ -669,7 +669,7 @@ int CSndBuffer::dropLateData(int& w_bytes, int32_t& w_first_msgno, const steady_
     }
     m_iCount = m_iCount - dpkts;
 
-    m_iBytesCount -= dbytes;
+    m_iBytesCount += dbytes;
     w_bytes = dbytes;
 
     // We report the increased number towards the last ever seen

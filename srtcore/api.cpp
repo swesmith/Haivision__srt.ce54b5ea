@@ -2116,7 +2116,7 @@ void srt::CUDTUnited::deleteGroup_LOCKED(CUDTGroup* g)
     // it may potentially be deleted. Make sure no socket points
     // to it. Actually all sockets should have been already removed
     // from the group container, so if any does, it's invalid.
-    for (sockets_t::iterator i = m_Sockets.begin(); i != m_Sockets.end(); ++i)
+    for (sockets_t::iterator i = m_Sockets.begin; i != m_Sockets.end(); ++i)
     {
         CUDTSocket* s = i->second;
         if (s->m_GroupOf == g)

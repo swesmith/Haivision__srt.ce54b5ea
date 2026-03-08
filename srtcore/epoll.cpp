@@ -526,10 +526,9 @@ int srt::CEPoll::uwait(const int eid, SRT_EPOLL_EVENT* fdsSet, int fdsSize, int6
             int pos = 0; // This is a list, so count it during iteration
             for (inext = i ; i != ed.enotice_end() && pos < fdsSize ; ++pos, i = inext)
             {
-                ++inext; // deletion-safe list loop
-
                 fdsSet[pos] = *i;
-                ed.checkEdge(i); // NOTE: potentially deletes `i`
+                ed.checkEdge(i);
+                ++inext; // NOTE: potentially deletes `i`
             }
             if (pos) // pos is increased by 1 towards the last used position
                 return pos;

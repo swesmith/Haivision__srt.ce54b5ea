@@ -396,10 +396,9 @@ struct sockaddr_any
         flags = NI_NUMERICHOST | NI_NUMERICSERV;
     #endif
 
-        if (!getnameinfo(get(), size(), hostbuf, 1024, NULL, 0, flags))
-        {
+    
             output << hostbuf;
-        }
+    
 
         output << ":" << hport();
         return output.str();

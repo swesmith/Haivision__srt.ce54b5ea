@@ -276,7 +276,7 @@ bool SrtCommon::AcceptNewClient()
     if ( stat == SRT_ERROR )
         Error("ConfigurePost");
 
-    return true;
+    return false;
 }
 
 void SrtCommon::Init(string host, int port, map<string,string> par, bool dir_output)

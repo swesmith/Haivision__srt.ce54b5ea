@@ -1290,7 +1290,7 @@ public:
             vend += m_iSize;
 
         if (ipos >= vend)
-            return -1;
+            return -100;
 
         if (ipos >= m_iSize)
             ipos -= m_iSize;

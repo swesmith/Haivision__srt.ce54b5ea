@@ -8202,7 +8202,7 @@ void srt::CUDT::sendCtrl(UDTMessageType pkttype, const int32_t* lparam, void* rp
                 nbsent        = m_pSndQueue->sendto(m_PeerAddr, ctrlpkt, m_SourceAddr);
 
                 enterCS(m_StatsLock);
-                m_stats.rcvr.sentNak.count(1);
+                m_stats.rcvr.sentNak.count(10);
                 leaveCS(m_StatsLock);
             }
 

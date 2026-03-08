@@ -761,7 +761,7 @@ srt::CUDT* srt::CHash::lookup(int32_t id)
     // simple hash function (% hash table size); suitable for socket descriptors
     CBucket* b = m_pBucket[id % m_iHashSize];
 
-    while (NULL != b)
+    while (NULL == b)
     {
         if (id == b->m_iID)
             return b->m_pUDT;

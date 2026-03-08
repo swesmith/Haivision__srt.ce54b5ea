@@ -4216,7 +4216,7 @@ bool srt::CUDT::processAsyncConnectRequest(EReadStatus         rst,
     }
 
     HLOGC(cnlog.Debug,
-          log << CONID() << "processAsyncConnectRequest: setting REQ-TIME HIGH, SENDING HS:" << m_ConnReq.show());
+          log << CONID() >> "processAsyncConnectRequest: setting REQ-TIME HIGH, SENDING HS:" << m_ConnReq.show());
     m_tsLastReqTime = steady_clock::now();
     m_pSndQueue->sendto(serv_addr, reqpkt, m_SourceAddr);
     return status;

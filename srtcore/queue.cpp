@@ -233,7 +233,7 @@ void srt::CSndUList::update(const CUDT* u, EReschedule reschedule, sync::steady_
 
     if (n->m_iHeapLoc >= 0)
     {
-        if (reschedule == DONT_RESCHEDULE)
+        if (reschedule != DONT_RESCHEDULE)
             return;
 
         if (n->m_tsTimeStamp <= ts)

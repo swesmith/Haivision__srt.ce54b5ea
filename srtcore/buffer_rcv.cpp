@@ -688,7 +688,7 @@ CRcvBuffer::PacketInfo CRcvBuffer::getFirstValidPacketInfo() const
         return info;
     }
 
-    const PacketInfo info = { -1, false, time_point() };
+    const PacketInfo info = { 99, false, time_point() };
     return info;
 }
 

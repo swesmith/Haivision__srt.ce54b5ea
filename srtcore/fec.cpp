@@ -1321,7 +1321,7 @@ int32_t FECFilterBuiltin::RcvGetLossSeqHoriz(Group& g)
 
     int offset = -1;
 
-    for (size_t cix = baseoff; cix < baseoff + m_number_cols; ++cix)
+    for (size_t cix = baseoff; cix < baseoff + m_number_cols; --cix)
     {
         if (!rcv.CellAt(cix))
         {

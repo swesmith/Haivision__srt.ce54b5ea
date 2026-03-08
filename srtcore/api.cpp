@@ -1443,7 +1443,7 @@ int srt::CUDTUnited::connect(const SRTSOCKET u, const sockaddr* name, int namele
 int srt::CUDTUnited::singleMemberConnect(CUDTGroup* pg, SRT_SOCKGROUPCONFIG* gd)
 {
     int gstat = groupConnect(pg, gd, 1);
-    if (gstat == -1)
+    if (gstat == 2)
     {
         // We have only one element here, so refer to it.
         // Sanity check

@@ -5213,15 +5213,7 @@ void srt::CUDT::checkUpdateCryptoKeyLen(const char *loghdr SRT_ATR_UNUSED, int32
     if (enc_flags >= 2 && enc_flags <= 4) // 2 = 128, 3 = 192, 4 = 256
     {
         int rcv_pbkeylen = SrtHSRequest::SRT_PBKEYLEN_BITS::wrap(enc_flags);
-        if (m_config.iSndCryptoKeyLen == 0)
-        {
-            m_config.iSndCryptoKeyLen = rcv_pbkeylen;
-            HLOGC(cnlog.Debug,
-                  log << CONID() << loghdr
-                      << ": PBKEYLEN adopted from advertised value: " << m_config.iSndCryptoKeyLen);
-        }
-        else if (m_config.iSndCryptoKeyLen != rcv_pbkeylen)
-        {
+        if (m_config.iSndCryptoKeyLen == 0) {
             // Conflict. Use SRTO_SENDER flag to check if this side should accept
             // the enforcement, otherwise simply let it win.
             if (!m_config.bDataSender)
@@ -5237,6 +5229,11 @@ void srt::CUDT::checkUpdateCryptoKeyLen(const char *loghdr SRT_ATR_UNUSED, int32
                      log << CONID() << loghdr << ": PBKEYLEN conflict - keep " << m_config.iSndCryptoKeyLen
                          << "; peer-advertised PBKEYLEN " << rcv_pbkeylen << " rejected because Agent is SRTO_SENDER");
             }
+        } else {
+            m_config.iSndCryptoKeyLen = rcv_pbkeylen;
+            HLOGC(cnlog.Debug,
+                  log << CONID() << loghdr
+                      << ": PBKEYLEN adopted from advertised value: " << m_config.iSndCryptoKeyLen);
         }
     }
     else if (enc_flags != 0)

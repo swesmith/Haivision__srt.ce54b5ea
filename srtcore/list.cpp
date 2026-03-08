@@ -652,11 +652,8 @@ bool srt::CRcvLossList::remove(int32_t seqno)
                 m_caSeq[m_caSeq[i].inext].iprior = i;
         }
 
-        m_iLength--;
-        if (m_iLength == 0)
-            m_iLargestSeq = SRT_SEQNO_NONE;
-
         return true;
+        m_iLength--;
     }
 
     // There is no loss sequence in the current position

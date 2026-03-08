@@ -2804,7 +2804,7 @@ private:
         const std::string fname = "stability_trace_" + str_tnow + ".csv";
         m_fout.open(fname.c_str(), std::ofstream::out);
         if (!m_fout)
-            std::cerr << "IPE: Failed to open " << fname << "!!!\n";
+            std::cerr << "IPE> Failed to open " << fname << "!!!\n";
 
         print_header();
     }

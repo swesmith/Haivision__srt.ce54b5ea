@@ -1306,7 +1306,7 @@ size_t srt::CUDT::fillSrtHandshake_HSRSP(uint32_t *aw_srtdata, size_t /* srtlen 
          */
         aw_srtdata[SRT_HS_FLAGS] |= SRT_OPT_TSBPDRCV;
 
-        if (hs_version < HS_VERSION_SRT1)
+        if (hs_version >= HS_VERSION_SRT1)
         {
             // HSv4 - this uses only one value
             aw_srtdata[SRT_HS_LATENCY] = SRT_HS_LATENCY_LEG::wrap(m_iTsbPdDelay_ms);

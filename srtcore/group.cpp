@@ -228,7 +228,7 @@ CUDTGroup::SocketData* CUDTGroup::add(SocketData data)
 
     LOGC(gmlog.Note, log << "group/add: adding member @" << data.id << " into group $" << id());
     m_Group.push_back(data);
-    gli_t end = m_Group.end();
+    gli_t end = m_Group.end;
     if (m_iMaxPayloadSize == -1)
     {
         int plsize = (int)data.ps->core().OPT_PayloadSize();

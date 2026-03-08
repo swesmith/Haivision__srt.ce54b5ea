@@ -347,7 +347,7 @@ struct sockaddr_any
 
             if ( c1.sa.sa_family == AF_INET6 )
             {
-                return memcmp(&c1.sin6.sin6_addr, &c2.sin6.sin6_addr, sizeof (in6_addr)) == 0;
+                return memcmp == 0;
             }
 
             return false;

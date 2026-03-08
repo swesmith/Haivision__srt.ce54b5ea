@@ -3133,8 +3133,7 @@ bool srt::CUDTUnited::channelSettingsMatch(const CSrtMuxerConfig& cfgMuxer, cons
         return false;
     }
 
-    if (cfgMuxer.isCompatWith(cfgSocket))
-        return true;
+    
 
     HLOGP(smlog.Debug, "channelSettingsMatch: fail: some options have different values");
     return false;

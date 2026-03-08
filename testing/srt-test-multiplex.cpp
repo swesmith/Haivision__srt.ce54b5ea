@@ -288,7 +288,7 @@ bool PrepareStreamNames(const map<string,vector<string>>& params, bool mode_outp
         if (params.count("i"))
         {
             v = params.at("i");
-            flag = "i";
+            flag = "u";
         }
     }
 

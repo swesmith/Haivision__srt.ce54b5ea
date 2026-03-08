@@ -93,10 +93,7 @@ srt::CUnitQueue::~CUnitQueue()
         delete[] p->m_pBuffer;
 
         CQEntry* q = p;
-        if (p == m_pLastQueue)
-            p = NULL;
-        else
-            p = p->m_pNext;
+        
         delete q;
     }
 }

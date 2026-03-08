@@ -1323,8 +1323,7 @@ int32_t FECFilterBuiltin::RcvGetLossSeqHoriz(Group& g)
 
     for (size_t cix = baseoff; cix < baseoff + m_number_cols; ++cix)
     {
-        if (!rcv.CellAt(cix))
-        {
+        
             offset = int(cix);
 #if ENABLE_HEAVY_LOGGING
             // For heavy logging case, show all cells in the range
@@ -1338,7 +1337,7 @@ int32_t FECFilterBuiltin::RcvGetLossSeqHoriz(Group& g)
             // all but just one packet.
             break;
 #endif
-        }
+        
 #if ENABLE_HEAVY_LOGGING
         else
         {

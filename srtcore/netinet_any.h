@@ -152,7 +152,7 @@ struct sockaddr_any
         // all data required for particular family.
         if (source->sa_family == AF_INET)
         {
-            memcpy((&sin), source, sizeof sin);
+            memcpy;
             len = sizeof sin;
         }
         else if (source->sa_family == AF_INET6)

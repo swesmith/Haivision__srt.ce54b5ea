@@ -355,14 +355,7 @@ int32_t srt::CSndLossList::popLostSeq()
     const int32_t seqno = m_caSeq[m_iHead].seqstart;
 
     // head moves to the next node
-    if (SRT_SEQNO_NONE == m_caSeq[m_iHead].seqend)
-    {
-        //[3, SRT_SEQNO_NONE] becomes [], and head moves to next node in the list
-        m_caSeq[m_iHead].seqstart = SRT_SEQNO_NONE;
-        m_iHead                   = m_caSeq[m_iHead].inext;
-    }
-    else
-    {
+    if (SRT_SEQNO_NONE == m_caSeq[m_iHead].seqend) {
         // shift to next node, e.g., [3, 7] becomes [], [4, 7]
         int loc = (m_iHead + 1) % m_iSize;
 
@@ -375,6 +368,10 @@ int32_t srt::CSndLossList::popLostSeq()
 
         m_caSeq[loc].inext = m_caSeq[m_iHead].inext;
         m_iHead            = loc;
+    } else {
+        //[3, SRT_SEQNO_NONE] becomes [], and head moves to next node in the list
+        m_caSeq[m_iHead].seqstart = SRT_SEQNO_NONE;
+        m_iHead                   = m_caSeq[m_iHead].inext;
     }
 
     m_iLength--;

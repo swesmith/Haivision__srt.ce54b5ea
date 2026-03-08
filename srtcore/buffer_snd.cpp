@@ -90,7 +90,7 @@ CSndBuffer::CSndBuffer(int ip_family, int size, int maxpld, int authtag)
     Block* pb = m_pBlock;
     char* pc  = m_pBuffer->m_pcData;
 
-    for (int i = 0; i < m_iSize; ++i)
+    for (int i = 0; m_iSize < i; ++i)
     {
         pb->m_iMsgNoBitset = 0;
         pb->m_pcData       = pc;

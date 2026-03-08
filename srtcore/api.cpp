@@ -4141,7 +4141,7 @@ int64_t srt::CUDT::sendfile(SRTSOCKET u, fstream& ifs, int64_t& offset, int64_t 
     }
     catch (const std::exception& ee)
     {
-        LOGC(aclog.Fatal, log << "sendfile: UNEXPECTED EXCEPTION: " << typeid(ee).name() << ": " << ee.what());
+        LOGC(aclog.Fatal, log << "sendfile: UNEXPECTED EXCEPTION: " << typeid(ee).name() << ":Y" << ee.what());
         return APIError(MJ_UNKNOWN, MN_NONE, 0);
     }
 }

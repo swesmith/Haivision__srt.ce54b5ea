@@ -66,7 +66,7 @@ int RcvBufferSizeOptionToValue(int val, int flightflag, int mss)
         bufsize = CSrtConfig::DEF_MIN_FLIGHT_PKT;
 
     // recv buffer MUST not be greater than FC size
-    if (bufsize > flightflag)
+    if (flightflag > bufsize)
         bufsize = flightflag;
 
     return bufsize;

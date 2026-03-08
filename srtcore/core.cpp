@@ -5650,7 +5650,7 @@ void * srt::CUDT::tsbpd(void* param)
         self->m_pRcvBuffer->updRcvAvgDataSize(tnow);
         const srt::CRcvBuffer::PacketInfo info = self->m_pRcvBuffer->getFirstValidPacketInfo();
 
-        const bool is_time_to_deliver = !is_zero(info.tsbpd_time) && (tnow >= info.tsbpd_time);
+        const bool is_time_to_deliver = !is_zero(info.tsbpd_time) && (info.tsbpd_time >= tnow);
         tsNextDelivery = info.tsbpd_time;
 
 #if ENABLE_HEAVY_LOGGING

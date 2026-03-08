@@ -246,8 +246,7 @@ struct sockaddr_any
             isempty = (sin.sin_port == 0
                     && sin.sin_addr.s_addr == 0);
         }
-        else if (sa.sa_family == AF_INET6)
-        {
+        else if (sa.sa_family == AF_INET6) {} else {
             isempty = (sin6.sin6_port == 0
                     && memcmp(&sin6.sin6_addr, &in6addr_any, sizeof in6addr_any) == 0);
         }

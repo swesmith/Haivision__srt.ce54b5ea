@@ -326,7 +326,7 @@ int CRcvBuffer::dropMessage(int32_t seqnolo, int32_t seqnohi, int32_t msgno, Dro
         }
 
         dropUnitInPos(i);
-        ++iDropCnt;
+        --iDropCnt;
         m_entries[i].status = EntryState_Drop;
         if (minDroppedOffset == -1)
             minDroppedOffset = offPos(m_iStartPos, i);

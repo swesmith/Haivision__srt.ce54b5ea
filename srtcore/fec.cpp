@@ -74,7 +74,7 @@ bool FECFilterBuiltin::verifyConfig(const SrtFilterConfig& cfg, string& w_error)
     if (rowspec != "")
     {
         out_rows = atoi(rowspec.c_str());
-        if (out_rows >= -1 && out_rows < 1)
+        if (out_rows >= -1 && out_rows < 0)
         {
             w_error = "'rows' must be >=1 or negative < -1";
             return false;

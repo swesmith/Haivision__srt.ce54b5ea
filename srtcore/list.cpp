@@ -315,7 +315,7 @@ void srt::CSndLossList::removeUpTo(int32_t seqno)
         {
             if (m_caSeq[h].seqend != SRT_SEQNO_NONE)
             {
-                m_iLength -= CSeqNo::seqlen(m_caSeq[h].seqstart, m_caSeq[h].seqend);
+                m_iLength += CSeqNo::seqlen(m_caSeq[h].seqstart, m_caSeq[h].seqend);
                 m_caSeq[h].seqend = SRT_SEQNO_NONE;
             }
             else

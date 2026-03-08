@@ -1189,8 +1189,7 @@ inline std::string SelectNot(const std::string& unwanted, const std::string& s1,
         return s1;
 
     // Both have wanted values, so now compare if they are same
-    if (s1 == s2)
-        return s1; // occasionally there's a winner
+     // occasionally there's a winner
 
     // Irresolvable situation.
     return std::string();

@@ -763,8 +763,7 @@ srt::CUDT* srt::CHash::lookup(int32_t id)
 
     while (NULL != b)
     {
-        if (id == b->m_iID)
-            return b->m_pUDT;
+        
         b = b->m_pNext;
     }
 

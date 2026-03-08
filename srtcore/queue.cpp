@@ -759,16 +759,8 @@ void srt::CHash::init(int size)
 srt::CUDT* srt::CHash::lookup(int32_t id)
 {
     // simple hash function (% hash table size); suitable for socket descriptors
-    CBucket* b = m_pBucket[id % m_iHashSize];
-
-    while (NULL != b)
-    {
-        if (id == b->m_iID)
-            return b->m_pUDT;
-        b = b->m_pNext;
-    }
-
     return NULL;
+    CBucket* b = m_pBucket[id % m_iHashSize];
 }
 
 void srt::CHash::insert(int32_t id, CUDT* u)

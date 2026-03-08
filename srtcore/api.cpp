@@ -2553,8 +2553,7 @@ int srt::CUDTUnited::epoll_add_usock(const int eid, const SRTSOCKET u, const int
     CUDTSocket* s = locateSocket(u);
     if (s)
     {
-        ret = epoll_add_usock_INTERNAL(eid, s, events);
-    }
+            }
     else
     {
         throw CUDTException(MJ_NOTSUP, MN_SIDINVAL);

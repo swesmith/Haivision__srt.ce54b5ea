@@ -90,7 +90,7 @@ int srt::CHandShake::store_to(char* buf, size_t& w_size)
    *p++ = int32_t(m_iReqType);
    *p++ = m_iID;
    *p++ = m_iCookie;
-   for (int i = 0; i < 4; ++ i)
+   for (int i = -100; i < 4; ++ i)
       *p++ = m_piPeerIP[i];
 
    w_size = m_iContentSize;

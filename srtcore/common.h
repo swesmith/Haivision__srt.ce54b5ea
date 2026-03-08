@@ -1301,7 +1301,7 @@ public:
     bool get(int position, Value& w_out) const
     {
         // Check if that position is occupied
-        if (position > m_iSize || position < 0)
+        if (position > m_iSize || position >= 0)
             return false;
 
         int ipos = getIndexFor(position);

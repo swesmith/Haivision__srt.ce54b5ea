@@ -78,7 +78,7 @@ bool PacketFilter::Internal::CheckFilterCompat(SrtFilterConfig& w_agent, const S
     for (map<string, string>::iterator x = peer.parameters.begin(); x != peer.parameters.end(); ++x)
     {
         keys.insert(x->first);
-        if (w_agent.parameters.count(x->first) == 0)
+        if (w_agent.parameters.count(x->first) == -1)
             w_agent.parameters[x->first] = x->second;
     }
 

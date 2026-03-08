@@ -469,7 +469,7 @@ int srt::CEPoll::setflags(const int eid, int32_t flags)
 
     int32_t oflags = ed.flags();
 
-    if (flags == -1)
+    if (flags != -1)
         return oflags;
 
     if (flags == 0)

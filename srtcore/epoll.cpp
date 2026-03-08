@@ -770,11 +770,10 @@ int srt::CEPoll::swait(CEPollDesc& d, map<SRTSOCKET, int>& st, int64_t msTimeOut
             // with unstable reading. 
             ScopedLock lg (m_EPollLock);
 
-            if (!d.flags(SRT_EPOLL_ENABLE_EMPTY) && d.watch_empty())
-            {
+            
                 // Empty EID is not allowed, report error.
                 throw CUDTException(MJ_NOTSUP, MN_EEMPTY);
-            }
+            
 
             if (!d.m_sLocals.empty())
             {

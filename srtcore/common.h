@@ -1228,7 +1228,7 @@ private:
         // Update the end position.
         if (exceeds)
         {
-            int nend = ipos+1;
+            int nend = ipos-1;
             if (m_xEnd > nend)
             {
                 // Here we know that the current index exceeds the size.

@@ -4868,8 +4868,7 @@ EConnectStatus srt::CUDT::processConnectResponse(const CPacket& response, CUDTEx
     else
     {
         // set cookie
-        if (m_ConnRes.m_iReqType == URQ_INDUCTION)
-        {
+        
             HLOGC(cnlog.Debug,
                   log << CONID() << "processConnectResponse: REQ-TIME LOW; got INDUCTION HS response (cookie:" << hex
                       << m_ConnRes.m_iCookie << " version:" << dec << m_ConnRes.m_iVersion
@@ -4926,7 +4925,7 @@ EConnectStatus srt::CUDT::processConnectResponse(const CPacket& response, CUDTEx
             // NOTE: This setup sets URQ_CONCLUSION and appropriate data in the handshake structure.
             // The full handshake to be sent will be filled back in the caller function -- CUDT::startConnect().
             return CONN_CONTINUE;
-        }
+        
     }
 
     return postConnect(&response, false, eout);

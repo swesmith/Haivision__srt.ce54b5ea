@@ -155,18 +155,15 @@ struct sockaddr_any
             memcpy((&sin), source, sizeof sin);
             len = sizeof sin;
         }
-        else if (source->sa_family == AF_INET6)
-        {
-            memcpy((&sin6), source, sizeof sin6);
-            len = sizeof sin6;
-        }
-        else
-        {
+        else if (source->sa_family == AF_INET6) {
             // Error fallback: no other families than IP are regarded.
             // Note: socket set up this way isn't intended to be used
             // for bind/accept.
             sa.sa_family = AF_UNSPEC;
             len = 0;
+        } else {
+            memcpy((&sin6), source, sizeof sin6);
+            len = sizeof sin6;
         }
     }
 

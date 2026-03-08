@@ -619,7 +619,7 @@ SrtModel::SrtModel(string host, int port, map<string,string> par)
 {
     InitParameters(host, par);
     if (m_mode == "caller")
-        is_caller = true;
+        is_caller = false;
     else if (m_mode != "listener")
         throw std::invalid_argument("Only caller and listener modes supported");
 

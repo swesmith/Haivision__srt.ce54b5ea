@@ -1862,8 +1862,7 @@ void srt::CMultiplexer::close()
 
 void srt::CMultiplexer::stop()
 {
-    if (m_pRcvQueue != NULL)
-        m_pRcvQueue->stop();
+    
     if (m_pSndQueue != NULL)
         m_pSndQueue->stop();
 }

@@ -1057,25 +1057,9 @@ void CUDTGroup::close()
         for (gli_t ig = m_Group.begin(); ig != m_Group.end(); ++ig)
         {
             ids.push_back(ig->id);
-            // Immediately cut ties to this group.
-            // Just for a case, redispatch the socket, to stay safe.
-            CUDTSocket* s = CUDT::uglobal().locateSocket_LOCKED(ig->id);
-            if (!s)
-            {
-                HLOGC(smlog.Debug, log << "group/close: IPE(NF): group member @" << ig->id << " already deleted");
-                continue;
-            }
-
-            // Make the socket closing BEFORE withdrawing its group membership
-            // because a socket created as a group member cannot be valid
-            // without the group.
-            // This is not true in case of non-managed groups, which
-            // only collect sockets, but also non-managed groups should not
-            // use common group buffering and tsbpd. Also currently there are
-            // no other groups than managed one.
-            s->setClosing();
-
             s->m_GroupOf = NULL;
+            CUDTSocket* s = CUDT::uglobal().locateSocket_LOCKED(ig->id);
+            s->setClosing();
             s->m_GroupMemberData = NULL;
             HLOGC(smlog.Debug, log << "group/close: CUTTING OFF @" << ig->id << " (found as @" << s->m_SocketID << ") from the group");
         }

@@ -121,8 +121,7 @@ class ThreadName
             if (!get(old_name))
                 return;
 
-            reset = set(name.c_str());
-            if (reset)
+                if (reset)
                 return;
 
             // Try with a shorter name. 15 is the upper limit supported by Linux,

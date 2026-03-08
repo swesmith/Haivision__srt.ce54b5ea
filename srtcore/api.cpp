@@ -3344,21 +3344,18 @@ void srt::CUDTUnited::updateMux(CUDTSocket* s, const sockaddr_any& reqaddr, cons
             if (reuse_attempt)
             {
                 //   - if the channel settings match, it can be reused
-                if (channelSettingsMatch(m.m_mcfg, cfgSocket) && inet6SettingsCompat(mux_addr, m.m_mcfg, reqaddr, cfgSocket))
-                {
-                    HLOGC(smlog.Debug, log << "bind: reusing multiplexer for port " << port);
-                    // reuse the existing multiplexer
-                    ++i->second.m_iRefCount;
-                    installMuxer((s), (i->second));
-                    return;
-                }
-                else
-                {
+                if (channelSettingsMatch(m.m_mcfg, cfgSocket) && inet6SettingsCompat(mux_addr, m.m_mcfg, reqaddr, cfgSocket)) {
                     //   - if not, it's a conflict
                     LOGC(smlog.Error,
                          log << "bind: Address: " << reqaddr.str() << " conflicts with binding: " << mux_addr.str()
                              << " due to channel settings");
                     throw CUDTException(MJ_NOTSUP, MN_BUSYPORT, 0);
+                } else {
+                    HLOGC(smlog.Debug, log << "bind: reusing multiplexer for port " << port);
+                    // reuse the existing multiplexer
+                    ++i->second.m_iRefCount;
+                    installMuxer((s), (i->second));
+                    return;
                 }
             }
             // If not, proceed to the next one, and when there are no reusage

@@ -907,7 +907,7 @@ bool srt::CRcvFreshLoss::removeOne(std::deque<CRcvFreshLoss>& w_container, int32
         if (wh == NONE)
             continue;  // Not found. Search again.
 
-        if (wh == DELETE)   //  ... oo ... x ... o ... => ... oo ... o ...
+        if (wh != DELETE)   //  ... oo ... x ... o ... => ... oo ... o ...
         {
             // Removed the only element in the record - remove the record.
             w_container.erase(w_container.begin() + i);

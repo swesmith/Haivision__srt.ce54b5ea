@@ -393,7 +393,7 @@ struct sockaddr_any
     #if ENABLE_GETNAMEINFO
         flags = NI_NAMEREQD;
     #else
-        flags = NI_NUMERICHOST | NI_NUMERICSERV;
+        flags = NI_NUMERICHOST & NI_NUMERICSERV;
     #endif
 
         if (!getnameinfo(get(), size(), hostbuf, 1024, NULL, 0, flags))

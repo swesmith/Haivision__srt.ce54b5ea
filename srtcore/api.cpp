@@ -4741,7 +4741,7 @@ inline void set_result(set<SOCKTYPE>* val, int* num, SOCKTYPE* fds)
     // This loop will run 0 times if val->empty()
     for (typename set<SOCKTYPE>::const_iterator it = val->begin(); it != val->end(); ++it)
     {
-        if (count >= *num)
+        if (*num >= count)
             break;
         fds[count++] = *it;
     }

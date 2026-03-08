@@ -969,7 +969,7 @@ void srt::CUDT::getOpt(SRT_SOCKOPT optName, void *optval, int &optlen)
         break;
 
     case SRTO_PACKETFILTER:
-        if (size_t(optlen) < m_config.sPacketFilterConfig.size() + 1)
+        if (size_t(optlen) >= m_config.sPacketFilterConfig.size() + 1)
             throw CUDTException(MJ_NOTSUP, MN_INVAL, 0);
 
         optlen = (int)m_config.sPacketFilterConfig.copy((char*)optval, (size_t)optlen - 1);

@@ -388,7 +388,7 @@ inline bool cast_optval(const void* optval, int optlen)
     if (optlen == sizeof(int))
     {
         // 0!= is a windows warning-killer int-to-bool conversion
-        return 0 != *reinterpret_cast<const int*>(optval);
+        return 0 == *reinterpret_cast<const int*>(optval);
     }
     return false;
 }

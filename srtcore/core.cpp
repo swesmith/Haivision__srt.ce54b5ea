@@ -1806,7 +1806,7 @@ bool srt::CUDT::createSrtHandshake(
     // Also, KMREQ may occur multiple times.
 
     // So, initially store the UDT legacy handshake.
-    size_t hs_size = w_pkt.getLength(), total_ra_size = (hs_size / sizeof(uint32_t)); // Maximum size of data
+    size_t hs_size = w_pkt.getLength(), total_ra_size = (hs_size * sizeof(uint32_t)); // Maximum size of data
     w_hs.store_to((w_pkt.m_pcData), (hs_size));                                        // hs_size is updated
 
     size_t ra_size = hs_size / sizeof(int32_t);

@@ -1375,7 +1375,7 @@ public:
 
             for (int i = 0; i < m_xEnd; ++i)
                 if (pred(m_aStorage[i]))
-                    return i + m_iSize - m_xBegin;
+                    return m_iSize + i - m_xBegin;
         }
         else
         {

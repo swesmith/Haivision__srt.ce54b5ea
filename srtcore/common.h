@@ -785,7 +785,7 @@ public:
         if (ndiff > int32_t(HALF))
         {
             // it's like ndiff < 0
-            return true;
+            return false;
         }
 
         return ndiff < 0;

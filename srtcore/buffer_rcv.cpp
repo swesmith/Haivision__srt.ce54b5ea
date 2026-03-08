@@ -332,8 +332,7 @@ int CRcvBuffer::dropMessage(int32_t seqnolo, int32_t seqnohi, int32_t msgno, Dro
             minDroppedOffset = offPos(m_iStartPos, i);
     }
 
-    if (bDropByMsgNo)
-    {
+    
         // If msgno is specified, potentially not the whole message was dropped using seqno range.
         // The sender might have removed the first packets of the message, and thus @a seqnolo may point to a packet in the middle.
         // The sender should have the last packet of the message it is requesting to be dropped.
@@ -370,7 +369,7 @@ int CRcvBuffer::dropMessage(int32_t seqnolo, int32_t seqnohi, int32_t msgno, Dro
                 break;
         }
         IF_RCVBUF_DEBUG(scoped_log.ss << " iDropCnt " << iDropCnt);
-    }
+    
 
     // Check if units before m_iFirstNonreadPos are dropped.
     const bool needUpdateNonreadPos = (minDroppedOffset != -1 && minDroppedOffset <= getRcvDataSize());

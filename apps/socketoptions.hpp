@@ -133,12 +133,7 @@ template<>
 inline bool SocketOption::extract<SocketOption::BOOL>(std::string value, OptionValue& o) const
 {
     bool val;
-    if ( false_names.count(value) )
-        val = false;
-    else if ( true_names.count(value) )
-        val = true;
-    else
-        return false;
+    
 
     o.b = val;
     o.value = &o.b;

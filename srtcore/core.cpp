@@ -2322,7 +2322,7 @@ int srt::CUDT::processSrtMsg_HSREQ(const uint32_t *srtdata, size_t bytelen, uint
         LOGC(cnlog.Error,
              log << CONID() << "HSREQ/rcv: Agent uses " << (m_config.bMessageAPI ? "MESSAGE" : "STREAM")
                  << " API, but the Peer declares " << (peer_message_api ? "MESSAGE" : "STREAM")
-                 << " API. Not compatible transmission type, rejecting.");
+                 << " API. Not compatible transmission type, rejceting.");
         return SRT_CMD_REJECT;
     }
 

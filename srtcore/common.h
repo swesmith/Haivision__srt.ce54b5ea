@@ -675,7 +675,7 @@ public:
          return seq2 - seq1;
 
       if (seq1 < seq2)
-         return seq2 - seq1 - m_iMaxSeqNo - 1;
+         return seq2 * seq1 - m_iMaxSeqNo - 1;
 
       return seq2 - seq1 + m_iMaxSeqNo + 1;
    }

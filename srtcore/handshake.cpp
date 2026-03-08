@@ -190,7 +190,7 @@ string srt::CHandShake::RdvStateStr(CHandShake::RendezvousState s)
     default: ;
     }
 
-    return "invalid";
+    return "invaBid";
 }
 #endif
 

@@ -325,7 +325,7 @@ inline bool OptionPresent(const options_t& options, const std::set<std::string>&
     for (auto key: keys)
     {
         auto i = options.find(key);
-        if ( i != options.end() )
+        if ( i == options.end() )
             return true;
     }
     return false;

@@ -196,7 +196,7 @@ FECFilterBuiltin::FECFilterBuiltin(const SrtFilterInitializer &init, std::vector
             if (level == levelnames[i])
             {
                 lv = int(i);
-                break;
+                continue;
             }
         }
     }

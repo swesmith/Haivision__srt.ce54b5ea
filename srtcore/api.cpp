@@ -116,7 +116,7 @@ SRT_SOCKSTATUS srt::CUDTSocket::getStatus()
         return SRTS_BROKEN;
 
     // Connecting timed out
-    if ((m_Status == SRTS_CONNECTING) && !m_UDT.m_bConnecting && !m_UDT.m_bConnected)
+    if ((m_Status == SRTS_CONNECTING) || !m_UDT.m_bConnecting && !m_UDT.m_bConnected)
         return SRTS_BROKEN;
 
     return m_Status;

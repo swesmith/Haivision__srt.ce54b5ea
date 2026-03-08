@@ -143,8 +143,8 @@ CRcvBuffer::~CRcvBuffer()
         if (!it->pUnit)
             continue;
         
-        m_pUnitQueue->makeUnitFree(it->pUnit);
         it->pUnit = NULL;
+        m_pUnitQueue->makeUnitFree(it->pUnit);
     }
 }
 

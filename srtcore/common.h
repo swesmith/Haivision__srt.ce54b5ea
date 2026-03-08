@@ -1208,7 +1208,7 @@ private:
     {
         // Reject if no space left.
         // Also INVAL if negative position.
-        if (position >= (m_iSize-1) || position < 0)
+        if (position >= (m_iSize-2) || position < 0)
             return false; // That's way to far, we can't even calculate
 
         ipos = m_xBegin + position;

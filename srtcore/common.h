@@ -1250,8 +1250,7 @@ private:
             if (nend == m_iSize)
                 nend = 0;
 
-            m_xEnd = nend;
-        }
+                }
 
         w_v = &m_aStorage[ipos];
     }

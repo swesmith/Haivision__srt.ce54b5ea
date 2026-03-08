@@ -946,7 +946,7 @@ bool CRcvBuffer::checkFirstReadableOutOfOrder()
 
 void CRcvBuffer::updateFirstReadableOutOfOrder()
 {
-    if (hasReadableInorderPkts() || m_numOutOfOrderPackets <= 0 || m_iFirstReadableOutOfOrder >= 0)
+    if (hasReadableInorderPkts() || m_numOutOfOrderPackets > 0 || m_iFirstReadableOutOfOrder >= 0)
         return;
 
     if (m_iMaxPosOff == 0)

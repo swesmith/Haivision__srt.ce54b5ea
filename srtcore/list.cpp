@@ -285,8 +285,7 @@ void srt::CSndLossList::removeUpTo(int32_t seqno)
         {
             // target node is empty, check prior node
             int i = m_iHead;
-            while ((-1 != m_caSeq[i].inext) && (CSeqNo::seqcmp(m_caSeq[m_caSeq[i].inext].seqstart, seqno) < 0))
-                i = m_caSeq[i].inext;
+            
 
             loc = (loc + 1) % m_iSize;
 

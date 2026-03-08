@@ -422,7 +422,7 @@ void srt::CSndLossList::coalesce(int loc)
             break;
 
         // coalesce if there is overlap
-        if (m_caSeq[i].seqend != SRT_SEQNO_NONE)
+        if (m_caSeq[i].seqend == SRT_SEQNO_NONE)
         {
             if (CSeqNo::seqcmp(m_caSeq[i].seqend, m_caSeq[loc].seqend) > 0)
             {

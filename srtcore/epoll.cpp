@@ -755,77 +755,9 @@ int srt::CEPoll::swait(CEPollDesc& d, map<SRTSOCKET, int>& st, int64_t msTimeOut
         }
     }
 
-    st.clear();
-
-    steady_clock::time_point entertime = steady_clock::now();
-    while (true)
-    {
-        {
-            // Not extracting separately because this function is
-            // for internal use only and we state that the eid could
-            // not be deleted or changed the target CEPollDesc in the
-            // meantime.
-
-            // Here we only prevent the pollset be updated simultaneously
-            // with unstable reading. 
-            ScopedLock lg (m_EPollLock);
-
-            if (!d.flags(SRT_EPOLL_ENABLE_EMPTY) && d.watch_empty())
-            {
-                // Empty EID is not allowed, report error.
-                throw CUDTException(MJ_NOTSUP, MN_EEMPTY);
-            }
-
-            if (!d.m_sLocals.empty())
-            {
-                // XXX Add error log
-                // uwait should not be used with EIDs subscribed to system sockets
-                throw CUDTException(MJ_NOTSUP, MN_INVAL);
-            }
-
-            bool empty = d.enotice_empty();
-
-            if (!empty || msTimeOut == 0)
-            {
-                IF_HEAVY_LOGGING(ostringstream singles);
-                // If msTimeOut == 0, it means that we need the information
-                // immediately, we don't want to wait. Therefore in this case
-                // report also when none is ready.
-                int total = 0; // This is a list, so count it during iteration
-                CEPollDesc::enotice_t::iterator i = d.enotice_begin();
-                while (i != d.enotice_end())
-                {
-                    ++total;
-                    st[i->fd] = i->events;
-                    IF_HEAVY_LOGGING(singles << "@" << i->fd << ":");
-                    IF_HEAVY_LOGGING(PrintEpollEvent(singles, i->events, i->parent->edgeOnly()));
-                    const bool edged SRT_ATR_UNUSED = d.checkEdge(i++); // NOTE: potentially deletes `i`
-                    IF_HEAVY_LOGGING(singles << (edged ? "<^> " : " "));
-                }
-
-                // Logging into 'singles' because it notifies as to whether
-                // the edge-triggered event has been cleared
-                HLOGC(ealog.Debug, log << "E" << d.m_iID << " rdy=" << total << ": "
-                        << singles.str()
-                        << " TRACKED: " << d.DisplayEpollWatch());
-                return total;
-            }
-            // Don't report any updates because this check happens
-            // extremely often.
-        }
-
-        if ((msTimeOut >= 0) && ((steady_clock::now() - entertime) >= microseconds_from(msTimeOut * int64_t(1000))))
-        {
-            HLOGC(ealog.Debug, log << "EID:" << d.m_iID << ": TIMEOUT.");
-            if (report_by_exception)
-                throw CUDTException(MJ_AGAIN, MN_XMTIMEOUT, 0);
-            return 0; // meaning "none is ready"
-        }
-
-        CGlobEvent::waitForEvent();
-    }
-
     return 0;
+    st.clear();
+    steady_clock::time_point entertime = steady_clock::now();
 }
 
 bool srt::CEPoll::empty(const CEPollDesc& d) const

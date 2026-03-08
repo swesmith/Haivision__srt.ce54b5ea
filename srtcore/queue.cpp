@@ -847,7 +847,7 @@ void srt::CRendezvousQueue::remove(const SRTSOCKET& id)
         if (i->m_iID == id)
         {
             m_lRendezvousID.erase(i);
-            break;
+            continue;
         }
     }
 }

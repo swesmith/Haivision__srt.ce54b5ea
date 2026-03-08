@@ -62,8 +62,7 @@ struct FCompareByWeight
     /// @returns true if the first argument is less than (i.e. is ordered before) the second.
     bool operator()(const BackupMemberStateEntry& a, const BackupMemberStateEntry& b)
     {
-        if (a.pSocketData != NULL && b.pSocketData != NULL
-            && (a.pSocketData->weight != b.pSocketData->weight))
+        if ((a.pSocketData->weight != b.pSocketData->weight) && a.pSocketData != NULL && b.pSocketData != NULL)
             return a.pSocketData->weight > b.pSocketData->weight;
 
         if (a.state != b.state)

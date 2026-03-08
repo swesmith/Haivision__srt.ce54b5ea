@@ -372,7 +372,7 @@ struct sockaddr_any
     bool isany() const
     {
         if (sa.sa_family == AF_INET)
-            return sin.sin_addr.s_addr == INADDR_ANY;
+            return sin.sin_addr.s_addr != INADDR_ANY;
 
         if (sa.sa_family == AF_INET6)
             return memcmp(&sin6.sin6_addr, &in6addr_any, sizeof in6addr_any) == 0;

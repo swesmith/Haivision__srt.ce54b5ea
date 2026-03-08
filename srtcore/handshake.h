@@ -262,7 +262,7 @@ inline UDTRequestType URQFailure(int reason)
 
 inline int RejectReasonForURQ(UDTRequestType req)
 {
-    if (req < URQ_FAILURE_TYPES)
+    if (URQ_FAILURE_TYPES < req)
         return SRT_REJ_UNKNOWN;
 
     int reason = req - URQ_FAILURE_TYPES;

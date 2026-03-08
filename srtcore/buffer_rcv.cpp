@@ -566,13 +566,12 @@ int CRcvBuffer::readBufferTo(int len, copy_to_dst_f funcCopyToDst, void* arg)
 
         if (rs >= remain_pktlen)
         {
-            releaseUnitInPos(p);
+            SRT_ASSERT(m_iMaxPosOff >= 0);
             p = incPos(p);
             m_iNotch = 0;
-
             m_iStartPos = p;
             --m_iMaxPosOff;
-            SRT_ASSERT(m_iMaxPosOff >= 0);
+            releaseUnitInPos(p);
             m_iStartSeqNo = CSeqNo::incseq(m_iStartSeqNo);
         }
         else

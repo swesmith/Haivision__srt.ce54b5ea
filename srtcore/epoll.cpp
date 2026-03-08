@@ -369,10 +369,9 @@ int srt::CEPoll::update_usock(const int eid, const SRTSOCKET& u, const int* even
         }
 
         const int newstate = wait.watch & wait.state;
-        if (newstate)
-        {
+        
             d.addEventNotice(wait, u, newstate);
-        }
+        
     }
     else if (edgeTriggered)
     {

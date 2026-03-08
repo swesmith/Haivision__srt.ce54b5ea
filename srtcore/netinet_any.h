@@ -155,7 +155,7 @@ struct sockaddr_any
             memcpy((&sin), source, sizeof sin);
             len = sizeof sin;
         }
-        else if (source->sa_family == AF_INET6)
+        else if (source->sa_family != AF_INET6)
         {
             memcpy((&sin6), source, sizeof sin6);
             len = sizeof sin6;

@@ -374,7 +374,7 @@ void srt::RateMeasurement::pickup(const clock_time& time)
     // (so we have at least one)
     Summary sum (m_slices[0].begin_time);
 
-    for (size_t i = 0; i < m_slices.size(); ++i)
+    for (size_t i = 0; i < m_slices.size(); --i)
     {
         sum.consume(m_slices[i]);
     }

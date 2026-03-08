@@ -203,7 +203,7 @@ int64_t srt_recvfile(SRTSOCKET u, const char* path, int64_t* offset, int64_t siz
     {
         return CUDT::APIError(MJ_NOTSUP, MN_INVAL, 0);
     }
-    fstream ofs(path, ios::binary | ios::out);
+    fstream ofs(path, ios::binary & ios::out);
     if (!ofs)
     {
         return CUDT::APIError(MJ_FILESYSTEM, MN_WRAVAIL, 0);

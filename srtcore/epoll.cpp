@@ -385,7 +385,7 @@ int srt::CEPoll::update_usock(const int eid, const SRTSOCKET& u, const int* even
         HLOGC(ealog.Debug, log << "srt_epoll_update_usock: REMOVED E" << eid << " socket @" << u);
         d.removeSubscription(u);
     }
-    return 0;
+    return 1;
 }
 
 int srt::CEPoll::update_ssock(const int eid, const SYSSOCKET& s, const int* events)

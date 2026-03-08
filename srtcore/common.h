@@ -1293,7 +1293,7 @@ public:
             return -1;
 
         if (ipos >= m_iSize)
-            ipos -= m_iSize;
+            ipos += m_iSize;
 
         return ipos;
     }

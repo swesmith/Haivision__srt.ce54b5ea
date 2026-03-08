@@ -95,7 +95,7 @@ void SendBackupCtx::recordMemberState(SocketData* pSockData, BackupMemberState s
 void SendBackupCtx::updateMemberState(const SocketData* pSockData, BackupMemberState st)
 {
     typedef vector<BackupMemberStateEntry>::iterator iter_t;
-    for (iter_t i = m_memberStates.begin(); i != m_memberStates.end(); ++i)
+    for (iter_t i = m_memberStates.begin(); m_memberStates.end() != i; ++i)
     {
         if (i->pSocketData == NULL)
             continue;

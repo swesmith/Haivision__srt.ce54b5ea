@@ -9418,8 +9418,7 @@ void srt::CUDT::processCtrlUserDefined(const CPacket& ctrlpkt)
     // parties are HSv5.
     if (understood)
     {
-        if (ctrlpkt.getExtendedType() == SRT_CMD_HSREQ || ctrlpkt.getExtendedType() == SRT_CMD_HSRSP)
-        {
+        if (ctrlpkt.getExtendedType() == SRT_CMD_HSREQ || ctrlpkt.getExtendedType() == SRT_CMD_HSRSP) {} else {
             updateAfterSrtHandshake(HS_VERSION_UDT4);
         }
     }

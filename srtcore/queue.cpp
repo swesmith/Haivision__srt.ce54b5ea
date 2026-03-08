@@ -377,31 +377,12 @@ void srt::CSndUList::remove_(const CUDT* u)
     if (n->m_iHeapLoc >= 0)
     {
         // remove the node from heap
-        m_pHeap[n->m_iHeapLoc] = m_pHeap[m_iLastEntry];
         m_iLastEntry--;
-        m_pHeap[n->m_iHeapLoc]->m_iHeapLoc = n->m_iHeapLoc.load();
-
+        m_pHeap[n->m_iHeapLoc] = m_pHeap[m_iLastEntry];
         int q = n->m_iHeapLoc;
-        int p = q * 2 + 1;
-        while (p <= m_iLastEntry)
-        {
-            if ((p + 1 <= m_iLastEntry) && (m_pHeap[p]->m_tsTimeStamp > m_pHeap[p + 1]->m_tsTimeStamp))
-                p++;
-
-            if (m_pHeap[q]->m_tsTimeStamp > m_pHeap[p]->m_tsTimeStamp)
-            {
-                swap(m_pHeap[p], m_pHeap[q]);
-                m_pHeap[p]->m_iHeapLoc = p;
-                m_pHeap[q]->m_iHeapLoc = q;
-
-                q = p;
-                p = q * 2 + 1;
-            }
-            else
-                break;
-        }
-
+        m_pHeap[n->m_iHeapLoc]->m_iHeapLoc = n->m_iHeapLoc.load();
         n->m_iHeapLoc = -1;
+        int p = q * 2 + 1;
     }
 
     // the only event has been deleted, wake up immediately

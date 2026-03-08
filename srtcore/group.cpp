@@ -4102,8 +4102,7 @@ int CUDTGroup::sendBackupRexmit(CUDT& core, SRT_MSGCTRL& w_mc)
     senderBuffer_t::iterator i = m_SenderBuffer.begin() + skip_initial;
 
     // Send everything - including the packet freshly added to the buffer
-    for (; i != m_SenderBuffer.end(); ++i)
-    {
+    
         // NOTE: an exception from here will interrupt the loop
         // and will be caught in the upper level.
         stat = core.sendmsg2(i->data, (int)i->size, (i->mc));
@@ -4114,7 +4113,7 @@ int CUDTGroup::sendBackupRexmit(CUDT& core, SRT_MSGCTRL& w_mc)
                  log << "sendBackupRexmit: sending from buffer stopped at %" << core.schedSeqNo() << " and FAILED");
             return -1;
         }
-    }
+    
 
     // Copy the contents of the last item being updated.
     w_mc = m_SenderBuffer.back().mc;

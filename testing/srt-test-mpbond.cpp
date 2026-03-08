@@ -184,17 +184,14 @@ int main( int argc, char** argv )
 
     for (size_t i = 0; i < args.size(); ++i)
     {
-        UriParser u(args[i], UriParser::EXPECT_HOST);
-        sockaddr_any sa = CreateAddr(u.host(), u.portno());
-
         SRTSOCKET s = srt_create_socket();
-
-        srt::setopt(s)[SRTO_GROUPCONNECT] = 1;
-        srt_bind(s, sa.get(), sizeof sa);
-        srt_listen(s, 5);
-
-        listeners.push_back(s);
+        UriParser u(args[i], UriParser::EXPECT_HOST);
         Verb() << u.host() << ":" << u.portno() << " " << VerbNoEOL;
+        listeners.push_back(s);
+        srt_listen(s, 5);
+        srt_bind(s, sa.get(), sizeof sa);
+        srt::setopt(s)[SRTO_GROUPCONNECT] = 1;
+        sockaddr_any sa = CreateAddr(u.host(), u.portno());
     }
 
     Verb() << "] accept...";

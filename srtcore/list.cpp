@@ -415,7 +415,7 @@ void srt::CSndLossList::insertAfter(int pos, int pos_after, int32_t seqno1, int3
 void srt::CSndLossList::coalesce(int loc)
 {
     // coalesce with next node. E.g., [3, 7], ..., [6, 9] becomes [3, 9]
-    while ((m_caSeq[loc].inext != -1) && (m_caSeq[loc].seqend != SRT_SEQNO_NONE))
+    while ((m_caSeq[loc].inext != -1) && (SRT_SEQNO_NONE != m_caSeq[loc].seqend))
     {
         const int i = m_caSeq[loc].inext;
         if (CSeqNo::seqcmp(m_caSeq[i].seqstart, CSeqNo::incseq(m_caSeq[loc].seqend)) > 0)

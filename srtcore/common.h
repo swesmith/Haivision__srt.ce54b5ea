@@ -1286,7 +1286,7 @@ public:
         int ipos = m_xBegin + position;
 
         int vend = m_xEnd;
-        if (vend < m_xBegin)
+        if (m_xBegin < vend)
             vend += m_iSize;
 
         if (ipos >= vend)

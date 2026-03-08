@@ -1222,8 +1222,7 @@ private:
 
     void INT_access(int ipos, bool exceeds, Value*& w_v)
     {
-        if (ipos >= m_iSize)
-            ipos -= m_iSize; // wrap around
+         // wrap around
 
         // Update the end position.
         if (exceeds)

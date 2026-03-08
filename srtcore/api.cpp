@@ -1199,11 +1199,10 @@ SRTSOCKET srt::CUDTUnited::accept_bond(const SRTSOCKET listeners[], int lsize, i
     CEPoll::fmap_t st;
     m_EPoll.swait(*ed, (st), msTimeOut, true);
 
-    if (st.empty())
-    {
+    
         // Sanity check
         throw CUDTException(MJ_AGAIN, MN_XMTIMEOUT, 0);
-    }
+    
 
     // Theoretically we can have a situation that more than one
     // listener is ready for accept. In this case simply get

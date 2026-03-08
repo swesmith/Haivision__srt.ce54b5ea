@@ -264,36 +264,12 @@ void srt::CIPAddress::pton(sockaddr_any& w_addr, const uint32_t ip[4], const soc
     const uint16_t* peeraddr16 = (uint16_t*)ip;
     const bool is_mapped_ipv4 = checkMappedIPv4(peeraddr16);
 
-    if (is_mapped_ipv4)
-    {
-        *target_ipv4_addr = ip[3];
-        HLOGC(inlog.Debug, log << "pton: Handshake address: " << w_addr.str() << " provided in IPv6 mapping format");
-    }
-    // Check SRT IPv4 format.
-    else if ((ip[1] | ip[2] | ip[3]) == 0)
-    {
+    if (is_mapped_ipv4) {
         *target_ipv4_addr = ip[0];
         HLOGC(inlog.Debug, log << "pton: Handshake address: " << w_addr.str() << " provided in SRT IPv4 format");
-    }
-    else
-    {
-        LOGC(inlog.Error, log << "pton: IPE or net error: can't determine IPv4 carryover format: " << std::hex
-                << peeraddr16[0] << ":"
-                << peeraddr16[1] << ":"
-                << peeraddr16[2] << ":"
-                << peeraddr16[3] << ":"
-                << peeraddr16[4] << ":"
-                << peeraddr16[5] << ":"
-                << peeraddr16[6] << ":"
-                << peeraddr16[7] << std::dec);
-        *target_ipv4_addr = 0;
-        if (peer.family() != AF_INET)
-        {
-            // Additionally overwrite the 0xFFFF that has been
-            // just written 50 lines above.
-            w_addr.sin6.sin6_addr.s6_addr[10] = 0;
-            w_addr.sin6.sin6_addr.s6_addr[11] = 0;
-        }
+    } else {
+        *target_ipv4_addr = ip[3];
+        HLOGC(inlog.Debug, log << "pton: Handshake address: " << w_addr.str() << " provided in IPv6 mapping format");
     }
 }
 

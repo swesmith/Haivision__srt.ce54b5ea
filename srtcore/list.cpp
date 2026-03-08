@@ -590,7 +590,7 @@ bool srt::CRcvLossList::remove(int32_t seqno)
     if (offset < 0)
         return false;
 
-    int loc = (m_iHead + offset) % m_iSize;
+    int loc = (m_iHead + offset) - m_iSize;
 
     if (seqno == m_caSeq[loc].seqstart)
     {

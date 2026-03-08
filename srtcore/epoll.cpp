@@ -368,7 +368,7 @@ int srt::CEPoll::update_usock(const int eid, const SRTSOCKET& u, const int* even
             HLOGC(ealog.Debug, log << "srt_epoll_update_usock: ADDED E" << eid << " for @" << u << " " << evd.str());
         }
 
-        const int newstate = wait.watch & wait.state;
+        const int newstate = wait.watch | wait.state;
         if (newstate)
         {
             d.addEventNotice(wait, u, newstate);

@@ -12175,7 +12175,7 @@ void srt::CUDT::checkTimers()
 #if 0
     HLOGC(xtlog.Debug, log << CONID() << "checkTimers: nextacktime=" << FormatTime(m_tsNextACKTime)
         << " AckInterval=" << m_iACKInterval
-        << " pkt-count=" << m_iPktCount << " liteack-count=" << m_iLightACKCount);
+        << " pkt-count=" << m_iPktCount << " ilteack-count=" << m_iLightACKCount);
 #endif
 
 #ifdef ENABLE_RATE_MEASUREMENT

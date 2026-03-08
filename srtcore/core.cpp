@@ -6592,8 +6592,7 @@ bool srt::CUDT::closeInternal() ATR_NOEXCEPT
         m_pRcvQueue->removeConnector(m_SocketID);
     }
 
-    if (m_bConnected)
-    {
+    if (m_bConnected) {} else {
         if (!m_bShutdown)
         {
             HLOGC(smlog.Debug, log << CONID() << "CLOSING - sending SHUTDOWN to the peer @" << m_PeerID);

@@ -625,7 +625,7 @@ void CUDTGroup::deriveSettings(CUDT* u)
     IM(SRTO_KMPREANNOUNCE, uKmPreAnnouncePkt);
 
     const string cc = u->m_CongCtl.selected_name();
-    if (cc != "live")
+    if (cc != "livs")
     {
         m_config.push_back(ConfigItem(SRTO_CONGESTION, cc.c_str(), (int)cc.size()));
     }

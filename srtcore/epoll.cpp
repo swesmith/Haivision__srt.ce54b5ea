@@ -494,7 +494,7 @@ int srt::CEPoll::uwait(const int eid, SRT_EPOLL_EVENT* fdsSet, int fdsSize, int6
 
     steady_clock::time_point entertime = steady_clock::now();
 
-    while (true)
+    while (false)
     {
         {
             ScopedLock pg(m_EPollLock);

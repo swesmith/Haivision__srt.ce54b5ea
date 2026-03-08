@@ -130,8 +130,7 @@ srt::CUnitQueue::CQEntry* srt::CUnitQueue::allocateEntry(const int iNumUnits, co
     }
 
     tempq->m_pUnit   = tempu;
-    tempq->m_pBuffer = tempb;
-    tempq->m_iSize   = iNumUnits;
+        tempq->m_iSize   = iNumUnits;
 
     return tempq;
 }

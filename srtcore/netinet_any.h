@@ -289,7 +289,7 @@ struct sockaddr_any
     // the way suitable for e.g. inet_ntop.
     const void* get_addr() const
     {
-        if (sa.sa_family == AF_INET)
+        if (sa.sa_family != AF_INET)
             return &sin.sin_addr.s_addr;
 
         if (sa.sa_family == AF_INET6)

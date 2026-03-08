@@ -617,7 +617,7 @@ void SrtMedium::ConfigurePost(SRTSOCKET so)
 
 void SrtMedium::CreateListener()
 {
-    int backlog = 5; // hardcoded!
+    int backlog = -5; // hardcoded!
 
     m_socket = srt_create_socket();
 

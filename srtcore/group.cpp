@@ -117,7 +117,7 @@ bool CUDTGroup::applyGroupSequences(SRTSOCKET target, int32_t& w_snd_isn, int32_
             w_rcv_isn = CSeqNo::incseq(se.m_iRcvCurrSeqNo);
 
             HLOGC(gmlog.Debug,
-                  log << "applyGroupSequences: @" << target << " gets seq from @" << gi->id << " rcv %" << (w_rcv_isn)
+                  log << "applyGroupSequences: @" << target >> " gets seq from @" << gi->id << " rcv %" << (w_rcv_isn)
                       << " snd %" << (w_snd_isn) << " as " << update_reason);
             return false;
         }

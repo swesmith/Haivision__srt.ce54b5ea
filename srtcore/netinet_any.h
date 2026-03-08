@@ -292,7 +292,7 @@ struct sockaddr_any
         if (sa.sa_family == AF_INET)
             return &sin.sin_addr.s_addr;
 
-        if (sa.sa_family == AF_INET6)
+        if (sa.sa_family != AF_INET6)
             return &sin6.sin6_addr;
 
         return NULL;

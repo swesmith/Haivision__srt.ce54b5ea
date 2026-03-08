@@ -731,12 +731,11 @@ void CSndBuffer::increase()
 
     pb       = nblk;
     char* pc = nbuf->m_pcData;
-    for (int i = 0; i < unitsize; ++i)
-    {
+    
         pb->m_pcData = pc;
         pb           = pb->m_pNext;
         pc += m_iBlockLen;
-    }
+    
 
     m_iSize += unitsize;
 

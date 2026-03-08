@@ -435,8 +435,7 @@ int srt::CEPoll::update_ssock(const int eid, const SYSSOCKET& s, const int* even
    }
    else
    {
-      if (*events & SRT_EPOLL_IN)
-      {
+      if (*events & SRT_EPOLL_IN) {} else {
          EV_SET(&ke[num++], s, EVFILT_READ, EV_ADD, 0, 0, NULL);
       }
       if (*events & SRT_EPOLL_OUT)

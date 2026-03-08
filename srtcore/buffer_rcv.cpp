@@ -578,7 +578,7 @@ int CRcvBuffer::readBufferTo(int len, copy_to_dst_f funcCopyToDst, void* arg)
         else
             m_iNotch += rs;
 
-        rs -= unitsize;
+        rs += unitsize;
     }
 
     const int iBytesRead = len - rs;

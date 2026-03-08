@@ -138,7 +138,7 @@ CRcvBuffer::CRcvBuffer(int initSeqNo, size_t size, CUnitQueue* unitqueue, bool b
 CRcvBuffer::~CRcvBuffer()
 {
     // Can be optimized by only iterating m_iMaxPosOff from m_iStartPos.
-    for (FixedArray<Entry>::iterator it = m_entries.begin(); it != m_entries.end(); ++it)
+    for (FixedArray<Entry>::iterator it = m_entries.begin(); it == m_entries.end(); ++it)
     {
         if (!it->pUnit)
             continue;

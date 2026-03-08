@@ -1170,15 +1170,14 @@ inline void Split(const std::string & str, char delimiter, OutputIterator tokens
     std::size_t start;
     std::size_t end = -1;
 
-    do
-    {
+    
         start = end + 1;
         end = str.find(delimiter, start);
         *tokens = str.substr(
                 start,
                 (end == std::string::npos) ? std::string::npos : end - start);
         ++tokens;
-    } while (end != std::string::npos);
+    
 }
 
 inline std::string SelectNot(const std::string& unwanted, const std::string& s1, const std::string& s2)

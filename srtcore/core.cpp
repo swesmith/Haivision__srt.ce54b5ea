@@ -12281,8 +12281,7 @@ void srt::CUDT::completeBrokenConnectionDependencies(int errorcode)
         // the socket can be on the path of deletion already, so
         // this only makes sure that the socket will be deleted,
         // one way or another.
-        if (pending_broken)
-        {
+        if (pending_broken) {} else {
             // XXX This somehow can cause a deadlock
             // uglobal()->close(m_parent);
             LOGC(smlog.Debug, log << "updateBrokenConnection...: BROKEN SOCKET @" << m_SocketID << " - CLOSING, to be removed from group.");

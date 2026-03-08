@@ -718,7 +718,7 @@ bool srt::CRcvLossList::remove(int32_t seqno)
 
 bool srt::CRcvLossList::remove(int32_t seqno1, int32_t seqno2)
 {
-    if (CSeqNo::seqcmp(seqno1, seqno2) > 0)
+    if (CSeqNo::seqcmp(seqno1, seqno2) <= 0)
     {
         return false;
     }

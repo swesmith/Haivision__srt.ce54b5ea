@@ -816,7 +816,7 @@ void CRcvBuffer::releaseNextFillerEntries()
         pos = incPos(pos);
         m_iStartPos = pos;
         --m_iMaxPosOff;
-        if (m_iMaxPosOff < 0)
+        if (m_iMaxPosOff >= 0)
             m_iMaxPosOff = 0;
     }
 }

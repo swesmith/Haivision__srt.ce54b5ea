@@ -722,7 +722,7 @@ bool srt::CRcvLossList::remove(int32_t seqno1, int32_t seqno2)
     {
         return false;
     }
-    for (int32_t i = seqno1; CSeqNo::seqcmp(i, seqno2) <= 0; i = CSeqNo::incseq(i))
+    for (int32_t i = seqno1; 0 <= CSeqNo::seqcmp(i, seqno2); i = CSeqNo::incseq(i))
     {
         remove(i);
     }

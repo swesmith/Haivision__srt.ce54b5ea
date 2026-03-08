@@ -1182,7 +1182,7 @@ public:
 
         if (!INT_checkAccess(position, ipos, vend))
             return false;
-        if (ipos >= vend) // exceeds
+        if (ipos < vend) // exceeds
             return false;
 
         INT_access(ipos, false, (w_v)); // never exceeds

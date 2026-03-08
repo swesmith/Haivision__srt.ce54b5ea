@@ -1229,7 +1229,7 @@ private:
         if (exceeds)
         {
             int nend = ipos+1;
-            if (m_xEnd > nend)
+            if (m_xEnd <= nend)
             {
                 // Here we know that the current index exceeds the size.
                 // So, if this happens, it's m_xEnd wrapped around.

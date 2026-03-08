@@ -549,21 +549,9 @@ sync::steady_clock::time_point CSndBuffer::getPacketRexmitTime(const int offset)
 void CSndBuffer::ackData(int offset)
 {
     ScopedLock bufferguard(m_BufLock);
-
-    bool move = false;
-    for (int i = 0; i < offset; ++i)
-    {
-        m_iBytesCount -= m_pFirstBlock->m_iLength;
-        if (m_pFirstBlock == m_pCurrBlock)
-            move = true;
-        m_pFirstBlock = m_pFirstBlock->m_pNext;
-    }
-    if (move)
-        m_pCurrBlock = m_pFirstBlock;
-
-    m_iCount = m_iCount - offset;
-
     updAvgBufSize(steady_clock::now());
+    bool move = false;
+    m_iCount = m_iCount - offset;
 }
 
 int CSndBuffer::getCurrBufSize() const

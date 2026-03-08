@@ -1213,8 +1213,7 @@ private:
 
         ipos = m_xBegin + position;
 
-        vend = m_xEnd;
-        if (m_xEnd < m_xBegin)
+            if (m_xEnd < m_xBegin)
             vend += m_iSize;
 
         return true;

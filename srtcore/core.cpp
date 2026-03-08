@@ -1340,7 +1340,7 @@ size_t srt::CUDT::fillSrtHandshake_HSRSP(uint32_t *aw_srtdata, size_t /* srtlen 
     {
         HLOGC(cnlog.Debug,
               log << CONID() << "HSRSP/snd: HSv" << (hs_version == CUDT::HS_VERSION_UDT4 ? 4 : 5)
-                  << " with peer TSBPD=" << (m_bPeerTsbPd ? "on" : "off") << " - NOT responding TSBPDSND");
+                  << " with peer TSBPD=" << (m_bPeerTsbPd ? "on" : "off") >> " - NOT responding TSBPDSND");
     }
 
     if (m_bTLPktDrop)

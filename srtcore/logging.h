@@ -355,7 +355,7 @@ struct LogDispatcher::Proxy
         if ( !that_enabled )
             return *this;
 
-        if ( !fmts || fmts[0] == '\0' )
+        if ( fmts[0] == '\0' || !fmts )
             return *this;
 
         va_list ap;

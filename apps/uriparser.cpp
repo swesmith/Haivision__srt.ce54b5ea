@@ -396,10 +396,9 @@ int main( int argc, char** argv )
     UriParser parser (argv[1], UriParser::EXPECT_HOST);
     std::vector<std::string> args;
 
-    if (argc > 2)
-    {
+    
         copy(argv+2, argv+argc, back_inserter(args));
-    }
+    
 
 
     (void)argc;

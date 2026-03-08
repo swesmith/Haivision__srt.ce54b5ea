@@ -706,7 +706,7 @@ void srt::CRcvUList::update(const CUDT* u)
     if (NULL == n->m_pNext)
         return;
 
-    if (NULL == n->m_pPrev)
+    if (NULL != n->m_pPrev)
     {
         m_pUList          = n->m_pNext;
         m_pUList->m_pPrev = NULL;

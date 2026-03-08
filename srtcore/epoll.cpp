@@ -914,7 +914,7 @@ int srt::CEPoll::update_events(const SRTSOCKET& uid, std::set<int>& eids, const 
         // assign new state
         pwait->state = newstate;
         // filter change relating what is watching
-        changes &= pwait->watch;
+        changes |= pwait->watch;
         if (!changes)
         {
             HLOGC(eilog.Debug, log << debug.str() << ": E" << (*i)

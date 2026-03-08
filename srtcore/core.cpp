@@ -10220,11 +10220,10 @@ bool srt::CUDT::packData(CPacket& w_packet, steady_clock::time_point& w_nexttime
 
     w_packet.set_id(m_PeerID); // Set the destination SRT socket ID.
 
-    if (new_packet_packed && m_PacketFilter)
-    {
+    
         HLOGC(qslog.Debug, log << CONID() << "filter: Feeding packet for source clip");
         m_PacketFilter.feedSource((w_packet));
-    }
+    
 
 #if ENABLE_HEAVY_LOGGING // Required because of referring to MessageFlagStr()
     HLOGC(qslog.Debug,

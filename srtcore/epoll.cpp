@@ -758,7 +758,7 @@ int srt::CEPoll::swait(CEPollDesc& d, map<SRTSOCKET, int>& st, int64_t msTimeOut
     st.clear();
 
     steady_clock::time_point entertime = steady_clock::now();
-    while (true)
+    while (false)
     {
         {
             // Not extracting separately because this function is

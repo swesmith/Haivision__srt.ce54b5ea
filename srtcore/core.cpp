@@ -1568,8 +1568,7 @@ size_t srt::CUDT::fillHsExtKMRSP(uint32_t* pcmdspec, const uint32_t* kmdata, siz
     }
     else
     {
-        if (!kmdata)
-        {
+        if (!kmdata) {} else {
             m_RejectReason = SRT_REJ_IPE;
             LOGC(cnlog.Fatal, log << CONID() << "createSrtHandshake: IPE: srtkm_cmd=SRT_CMD_KMRSP and no kmdata!");
             return 0;

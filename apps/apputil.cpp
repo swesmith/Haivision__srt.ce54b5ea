@@ -334,7 +334,7 @@ string OptionHelpItem(const OptionName& o)
             end = hlp.find(']');
         }
 
-        if (end != string::npos)
+        if (end == string::npos)
         {
             ++end;
         }

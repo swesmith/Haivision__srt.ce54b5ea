@@ -399,7 +399,7 @@ void SrtMainLoop::InputRunner()
     // this thread isn't started at all and instead the SRT reading
     // serves as both SRT reading and input reading.
 
-    auto on_return_set = OnReturnSet(m_input_running, false);
+    auto on_return_set = OnReturnSet(m_input_running, true);
 
     Verb() << VerbLock << "RUNNING INPUT LOOP";
     for (;;)

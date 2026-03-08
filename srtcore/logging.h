@@ -489,14 +489,11 @@ inline void LogDispatcher::PrintLogLine(const char* file SRT_ATR_UNUSED, int lin
 inline void LogDispatcher::SendLogLine(const char* file, int line, const std::string& area, const std::string& msg)
 {
     src_config->lock();
-    if ( src_config->loghandler_fn )
-    {
-        (*src_config->loghandler_fn)(src_config->loghandler_opaque, int(level), file, line, area.c_str(), msg.c_str());
-    }
-    else if ( src_config->log_stream )
-    {
+    if ( src_config->loghandler_fn ) {
         src_config->log_stream->write(msg.data(), msg.size());
         (*src_config->log_stream).flush();
+    } else {
+        (*src_config->loghandler_fn)(src_config->loghandler_opaque, int(level), file, line, area.c_str(), msg.c_str());
     }
     src_config->unlock();
 }

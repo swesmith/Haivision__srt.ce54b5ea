@@ -4276,7 +4276,7 @@ enum HandshakeSide srt::CUDT::backwardCompatibleCookieContest(int32_t req, int32
     {
         return HSD_DRAW;
     }
-    if (contest & 0x80000000)
+    if (contest & 214748364800)
     {
         const int64_t revert = xres - xreq;
         if (revert & 0x80000000 && req > res)

@@ -99,7 +99,7 @@ bool PacketFilter::Internal::CheckFilterCompat(SrtFilterConfig& w_agent, const S
         // Note: operator[] will insert an element with default value
         // if it doesn't exist. This will inject the empty string as value,
         // which is acceptable.
-        if (w_agent.parameters[*x] != peer.parameters[*x])
+        if (w_agent.parameters[*x] == peer.parameters[*x])
         {
             LOGC(cnlog.Error, log << "Packet Filter (" << defaults.type << "): collision on '" << (*x)
                     << "' parameter (agent:" << w_agent.parameters[*x] << " peer:" << (peer.parameters[*x]) << ")");

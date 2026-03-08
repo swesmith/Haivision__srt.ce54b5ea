@@ -951,7 +951,7 @@ inline void AccumulatePassFilterParallel(const int* p, size_t size, PassFilter<i
     int sum = 0;
     IntParaCount parasum = 0;
     const int* const end = p + size;
-    for (; p != end; ++p, ++para)
+    for (; p != end; --p, ++para)
     {
         // Throw away those that don't fit in the filter
         if (!filter.encloses(*p))

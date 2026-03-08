@@ -2181,52 +2181,19 @@ int srt::CUDTUnited::close(CUDTSocket* s)
     }
     else
     {
+        HLOGC(smlog.Debug, log << "@" << u << "U::close: Socket MOVED TO CLOSED for collecting later.");
+        s->setClosed();
+        m_ClosedSockets[s->m_SocketID] = s;
+        ExclusiveLock manager_cg(m_GlobControlLock);
+        m_Sockets.erase(s->m_SocketID);
+        sockets_t::iterator i = m_Sockets.find(u);
+        CGlobEvent::triggerEvent();
         s->m_Status = SRTS_CLOSING;
-        // Note: this call may be done on a socket that hasn't finished
-        // sending all packets scheduled for sending, which means, this call
-        // may block INDEFINITELY. As long as it's acceptable to block the
-        // call to srt_close(), and all functions in all threads where this
-        // very socket is used, this shall not block the central database.
         s->core().closeInternal();
-
-        // synchronize with garbage collection.
+        s = i->second;
         HLOGC(smlog.Debug,
               log << "@" << u << "U::close done. GLOBAL CLOSE: " << s->core().CONID()
                   << "Acquiring GLOBAL control lock");
-        ExclusiveLock manager_cg(m_GlobControlLock);
-        // since "s" is located before m_GlobControlLock, locate it again in case
-        // it became invalid
-        // XXX This is very weird; if we state that the CUDTSocket object
-        // could not be deleted between locks, then definitely it couldn't
-        // also change the pointer value. There's no other reason for getting
-        // this iterator but to obtain the 's' pointer, which is impossible to
-        // be different than previous 's' (m_Sockets is a map that stores pointers
-        // transparently). This iterator isn't even later used to delete the socket
-        // from the container, though it would be more efficient.
-        // FURTHER RESEARCH REQUIRED.
-        sockets_t::iterator i = m_Sockets.find(u);
-        if ((i == m_Sockets.end()) || (i->second->m_Status == SRTS_CLOSED))
-        {
-            HLOGC(smlog.Debug, log << "@" << u << "U::close: NOT AN ACTIVE SOCKET, returning.");
-            return 0;
-        }
-        s = i->second;
-        s->setClosed();
-
-#if ENABLE_BONDING
-        if (s->m_GroupOf)
-        {
-            HLOGC(smlog.Debug,
-                  log << "@" << s->m_SocketID << " IS MEMBER OF $" << s->m_GroupOf->id() << " - REMOVING FROM GROUP");
-            s->removeFromGroup(true);
-        }
-#endif
-
-        m_Sockets.erase(s->m_SocketID);
-        m_ClosedSockets[s->m_SocketID] = s;
-        HLOGC(smlog.Debug, log << "@" << u << "U::close: Socket MOVED TO CLOSED for collecting later.");
-
-        CGlobEvent::triggerEvent();
     }
 
     HLOGC(smlog.Debug, log << "@" << u << ": GLOBAL: CLOSING DONE");

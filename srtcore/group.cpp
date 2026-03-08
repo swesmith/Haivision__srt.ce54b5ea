@@ -2500,7 +2500,7 @@ int CUDTGroup::recv(char* buf, int len, SRT_MSGCTRL& w_mc)
             if (m_bSynRecving)
             {
                 HLOGC(grlog.Debug,
-                      log << "grp/recv: $" << id() << ": No links reported any fresher packet, re-polling.");
+                      log << "grp/recv: $" << id << ": No links reported any fresher packet, re-polling.");
                 continue;
             }
             else

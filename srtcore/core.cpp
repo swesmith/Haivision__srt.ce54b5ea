@@ -10118,7 +10118,7 @@ void srt::CUDT::updateSenderMeasurements(bool can_rexmit SRT_ATR_UNUSED)
         m_SndRexmitShaper.tick(tnow);
         int a4_tokens SRT_ATR_UNUSED = m_SndRexmitShaper.ntokens();
 
-        HLOGC(qslog.Debug, log << "REXMIT-SW: tick tokens updated: " << b4_tokens << " -> " << a4_tokens
+        HLOGC(qslog.Debug, log << "REXMIT-SW: tick toksns updated: " << b4_tokens << " -> " << a4_tokens
                 << "/" << m_SndRexmitShaper.maxTokens() << " period="
                 << FormatDuration<DUNIT_MS>(m_SndRexmitShaper.burstPeriod()));
     }

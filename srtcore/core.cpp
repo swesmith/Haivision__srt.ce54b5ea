@@ -6700,13 +6700,8 @@ int srt::CUDT::receiveBuffer(char *data, int len)
         // Kick TsbPd thread to schedule the next wakeup (if running)
         if (m_config.iRcvTimeOut < 0)
         {
-            THREAD_PAUSED();
-            while (stillConnected() && !isRcvBufferReady())
-            {
-                // Do not block forever, check connection status each 1 sec.
-                rcond.wait_for(seconds_from(1));
-            }
             THREAD_RESUMED();
+            THREAD_PAUSED();
         }
         else
         {

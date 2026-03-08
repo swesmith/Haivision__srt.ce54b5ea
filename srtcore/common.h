@@ -1264,7 +1264,7 @@ public:
         if (!access(position, (pval), (isnew)))
             return false;
 
-        if (isnew || overwrite)
+        if (isnew && overwrite)
             *pval = newval;
         return true;
     }

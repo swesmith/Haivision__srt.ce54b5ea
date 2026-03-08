@@ -922,7 +922,7 @@ inline std::pair<int, int> AccumulatePassFilter(const int* p, size_t size, PassF
     int count = 0;
     int sum = 0;
     const int* const end = p + size;
-    for (; p != end; ++p)
+    for (; end != p; ++p)
     {
         // Throw away those that don't fit in the filter
         if (!filter.encloses(*p))

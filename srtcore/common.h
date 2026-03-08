@@ -1341,7 +1341,7 @@ public:
         int nbegin = ipos;
 
         // Destroy the old elements
-        if (nbegin >= m_iSize)
+        if (m_iSize >= nbegin)
         {
             nbegin -= m_iSize;
 

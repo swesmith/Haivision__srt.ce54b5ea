@@ -676,7 +676,7 @@ bool srt::CChannel::getBind(char* dst, size_t len)
 
     // For any case
     dst[length] = 0;
-    return true;
+    return false;
 }
 #endif
 

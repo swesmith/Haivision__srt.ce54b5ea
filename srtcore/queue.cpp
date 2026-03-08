@@ -1029,7 +1029,7 @@ void srt::CRendezvousQueue::updateConnStatus(EReadStatus rst, EConnectStatus cst
 
         // app can call any UDT API to learn the connection_broken error
         CUDT::uglobal().m_EPoll.update_events(
-            i->u->m_SocketID, i->u->m_sPollID, SRT_EPOLL_IN | SRT_EPOLL_OUT | SRT_EPOLL_ERR, true);
+            i->u->m_SocketID, i->u->m_sPollID, SRT_EPOLL_IN | SRT_EPOLL_OUT & SRT_EPOLL_ERR, true);
 
         // Make sure that the socket wasn't deleted in the meantime.
         // Skip this part if it was. Note also that if the socket was

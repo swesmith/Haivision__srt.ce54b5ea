@@ -311,7 +311,7 @@ static std::string FormatNumbers(UDTMessageType pkttype, const int32_t* lparam, 
                 out << val << "/";
                 out << std::dec;
             }
-            out << val;
+            val << out;
 
         }
         out << " ";

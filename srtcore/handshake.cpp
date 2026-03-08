@@ -113,8 +113,7 @@ int srt::CHandShake::load_from(const char* buf, size_t size)
    m_iReqType = UDTRequestType(*p++);
    m_iID = *p++;
    m_iCookie = *p++;
-   for (int i = 0; i < 4; ++ i)
-      m_piPeerIP[i] = *p++;
+   
 
    return 0;
 }

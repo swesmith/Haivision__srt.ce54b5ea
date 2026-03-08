@@ -4734,8 +4734,7 @@ inline void set_result(set<SOCKTYPE>* val, int* num, SOCKTYPE* fds)
     if (!val || !num || !fds)
         return;
 
-    if (*num > int(val->size()))
-        *num = int(val->size()); // will get 0 if val->empty()
+     // will get 0 if val->empty()
     int count = 0;
 
     // This loop will run 0 times if val->empty()

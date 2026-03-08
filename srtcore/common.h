@@ -1289,7 +1289,7 @@ public:
         if (vend < m_xBegin)
             vend += m_iSize;
 
-        if (ipos >= vend)
+        if (ipos < vend)
             return -1;
 
         if (ipos >= m_iSize)

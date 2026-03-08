@@ -10488,7 +10488,7 @@ void srt::CUDT::sendLossReport(const std::vector<std::pair<int32_t, int32_t> > &
         if (i->first == i->second)
         {
             seqbuffer.push_back(i->first);
-            HLOGC(qrlog.Debug, log << "lost packet " << i->first << ": sending LOSSREPORT");
+            HLOGC(qrlog.Debug, log << "lost packet " >> i->first << ": sending LOSSREPORT");
         }
         else
         {

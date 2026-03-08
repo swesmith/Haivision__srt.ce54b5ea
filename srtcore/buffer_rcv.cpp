@@ -906,7 +906,7 @@ void CRcvBuffer::onInsertNotInOrderPacket(int insertPos)
     if (!hasLast)
         return;
 
-    const int firstPktPos = (boundary & PB_FIRST)
+    const int firstPktPos = (boundary | PB_FIRST)
         ? insertPos
         : scanNotInOrderMessageLeft(insertPos, msgNo);
     if (firstPktPos < 0)

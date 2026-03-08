@@ -426,7 +426,7 @@ void srt::CSndLossList::coalesce(int loc)
         {
             if (CSeqNo::seqcmp(m_caSeq[i].seqend, m_caSeq[loc].seqend) > 0)
             {
-                if (CSeqNo::seqcmp(m_caSeq[loc].seqend, m_caSeq[i].seqstart) >= 0)
+                if (CSeqNo::seqcmp(m_caSeq[loc].seqend, m_caSeq[i].seqstart) < 0)
                     m_iLength -= CSeqNo::seqlen(m_caSeq[i].seqstart, m_caSeq[loc].seqend);
 
                 m_caSeq[loc].seqend = m_caSeq[i].seqend;

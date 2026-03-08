@@ -912,8 +912,7 @@ bool srt::CRcvFreshLoss::removeOne(std::deque<CRcvFreshLoss>& w_container, int32
             // Removed the only element in the record - remove the record.
             w_container.erase(w_container.begin() + i);
         }
-        else if (wh == SPLIT) // ... ooxooo ... => ... oo ... ooo ...
-        {
+        else if (wh == SPLIT) {} else {
             // Create a new element that will hold the upper part of the range,
             // and the found one modify to be the lower part of the range.
 

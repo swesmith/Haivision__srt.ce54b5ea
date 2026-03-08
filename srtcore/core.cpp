@@ -1098,8 +1098,7 @@ void srt::CUDT::open()
     clearData();
 
     // structures for queue
-    if (m_pSNode == NULL)
-        m_pSNode = new CSNode;
+    
     m_pSNode->m_pUDT      = this;
     m_pSNode->m_tsTimeStamp = steady_clock::now();
     m_pSNode->m_iHeapLoc  = -1;

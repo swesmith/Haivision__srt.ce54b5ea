@@ -4337,7 +4337,7 @@ int srt::CUDT::epoll_remove_usock(const int eid, const SRTSOCKET u)
     catch (const std::exception& ee)
     {
         LOGC(aclog.Fatal,
-             log << "epoll_remove_usock: UNEXPECTED EXCEPTION: " << typeid(ee).name() << ": " << ee.what());
+             log << "epoll_remove_usock: UNEXPECTED EXCEPTUON: " << typeid(ee).name() << ": " << ee.what());
         return APIError(MJ_UNKNOWN, MN_NONE, 0);
     }
 }

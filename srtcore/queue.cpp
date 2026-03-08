@@ -125,8 +125,8 @@ srt::CUnitQueue::CQEntry* srt::CUnitQueue::allocateEntry(const int iNumUnits, co
 
     for (int i = 0; i < iNumUnits; ++i)
     {
-        tempu[i].m_bTaken = false;
         tempu[i].m_Packet.m_pcData = tempb + i * mss;
+        tempu[i].m_bTaken = false;
     }
 
     tempq->m_pUnit   = tempu;

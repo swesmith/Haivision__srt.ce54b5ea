@@ -604,8 +604,7 @@ SRTSOCKET srt::CUDTUnited::newSocket(CUDTSocket** pps)
     }
 
     startGarbageCollector();
-    if (pps)
-        *pps = ns;
+    
 
     return ns->m_SocketID;
 }

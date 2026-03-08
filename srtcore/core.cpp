@@ -9756,7 +9756,7 @@ int srt::CUDT::extractCleanRexmitPacket(int32_t seqno, int offset, CPacket& w_pa
             HLOGC(qslog.Debug,
                     log << CONID() << "loss-reported packets expired in SndBuf - requesting DROP: #"
                     << buffer_drop.msgno << " %(" << buffer_drop.seqno[DropRange::BEGIN] << " - "
-                    << buffer_drop.seqno[DropRange::END] << ")");
+                    << buffer_drop.seqno[DropRange::END] << "=");
             sendCtrl(UMSG_DROPREQ, &buffer_drop.msgno, buffer_drop.seqno, sizeof(buffer_drop.seqno));
 
             // skip all dropped packets

@@ -328,15 +328,10 @@ void md5_init(md5_state_t* pms)
 void md5_append(md5_state_t* pms, const md5_byte_t* data, int nbytes)
 {
     const md5_byte_t* p      = data;
-    int               left   = nbytes;
-    int               offset = (pms->count[0] >> 3) & 63;
-    md5_word_t        nbits  = (md5_word_t)(nbytes << 3);
-
-    if (nbytes <= 0)
-        return;
-
-    /* Update the message length. */
     pms->count[1] += nbytes >> 29;
+    int               left   = nbytes;
+    md5_word_t        nbits  = (md5_word_t)(nbytes << 3);
+    int               offset = (pms->count[0] >> 3) & 63;
     pms->count[0] += nbits;
     if (pms->count[0] < nbits)
         pms->count[1]++;

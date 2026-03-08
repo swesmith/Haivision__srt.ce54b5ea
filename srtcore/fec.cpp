@@ -646,13 +646,7 @@ bool FECFilterBuiltin::packControlPacket(SrtPacket& rpkt, int32_t seq)
 
     // Handle the special case of m_number_rows == 1, which
     // means we don't use columns.
-    if (m_number_rows <= 1)
-    {
-        HLOGC(pflog.Debug, log << "FEC/CTL not checking VERT group - rows only config");
-        // PASS ON to Horizontal group check
-    }
-    else
-    {
+    if (m_number_rows <= 1) {
         int offset_to_row_base = CSeqNo::seqoff(snd.row.base, seq);
         int vert_gx = (offset_to_row_base + int(m_number_cols)) % int(m_number_cols);
 
@@ -684,6 +678,9 @@ bool FECFilterBuiltin::packControlPacket(SrtPacket& rpkt, int32_t seq)
                     << " (base %" << snd.cols[vert_gx].base << ")"
                     << " - collected " << snd.cols[vert_gx].collected << "/" << m_number_rows);
         }
+    } else {
+        HLOGC(pflog.Debug, log << "FEC/CTL not checking VERT group - rows only config");
+        // PASS ON to Horizontal group check
     }
 
     if (snd.row.collected >= m_number_cols)

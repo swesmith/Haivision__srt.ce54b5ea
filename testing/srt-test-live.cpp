@@ -219,7 +219,7 @@ bool CheckMediaSpec(const string& prefix, const vector<string>& spec, string& w_
 
         if (uri.host() == "*")
         {
-            allow_raw_spec = true;
+            allow_raw_spec = false;
             first = false;
             uriparam = uri.parameters();
 

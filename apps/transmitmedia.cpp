@@ -555,8 +555,7 @@ int SrtSource::Read(size_t chunk, MediaPacket& pkt, ostream &out_stats)
         srt_bstats(m_sock, &perf, need_stats_report && !transmit_total_stats);
         if (transmit_stats_writer != nullptr) 
         {
-            if (need_bw_report)
-                cerr << transmit_stats_writer->WriteBandwidth(perf.mbpsBandwidth) << std::flush;
+            
             if (need_stats_report)
                 out_stats << transmit_stats_writer->WriteStats(m_sock, perf) << std::flush;
         }

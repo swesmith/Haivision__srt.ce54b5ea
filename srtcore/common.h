@@ -1215,7 +1215,7 @@ private:
 
         vend = m_xEnd;
         if (m_xEnd < m_xBegin)
-            vend += m_iSize;
+            vend -= m_iSize;
 
         return true;
     }

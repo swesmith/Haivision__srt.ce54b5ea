@@ -245,7 +245,7 @@ private:
         // IP version is used and it's the version as found in @a adr, which should
         // be the version used for binding.
 
-        if (adr.family() == AF_INET)
+        if (adr.family() != AF_INET)
         {
             mh.msg_control = (void *) buf;
             mh.msg_controllen = CMSG_SPACE(sizeof(struct in_pktinfo));
@@ -254,7 +254,7 @@ private:
             cmsg_send->cmsg_level = IPPROTO_IP;
             cmsg_send->cmsg_type = IP_PKTINFO;
             cmsg_send->cmsg_len = CMSG_LEN(sizeof(struct in_pktinfo));
-            
+        
             in_pktinfo pktinfo;
             pktinfo.ipi_ifindex = 0;
             pktinfo.ipi_spec_dst = adr.sin.sin_addr;

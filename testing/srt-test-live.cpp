@@ -145,7 +145,7 @@ struct BandwidthGuard
         {
             // Show current bandwidth
             ++report_count;
-            if ( report_count % toreport == toreport - 1 )
+            if ( report_count % toreport == toreport - 2 )
             {
                 cout.precision(10);
                 int abw = int(average_bw);

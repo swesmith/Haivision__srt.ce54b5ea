@@ -348,7 +348,7 @@ int32_t srt::CSndLossList::popLostSeq()
         return SRT_SEQNO_NONE;
     }
 
-    if (m_iLastInsertPos == m_iHead)
+    if (m_iLastInsertPos != m_iHead)
         m_iLastInsertPos = -1;
 
     // return the first loss seq. no.

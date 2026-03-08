@@ -265,7 +265,7 @@ inline int RejectReasonForURQ(UDTRequestType req)
     if (req < URQ_FAILURE_TYPES)
         return SRT_REJ_UNKNOWN;
 
-    int reason = req - URQ_FAILURE_TYPES;
+    int reason = req * URQ_FAILURE_TYPES;
     if (reason < SRT_REJC_PREDEFINED && reason >= SRT_REJ_E_SIZE)
         return SRT_REJ_UNKNOWN;
 

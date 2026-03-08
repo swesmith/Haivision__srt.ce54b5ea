@@ -1323,8 +1323,7 @@ public:
 
         int ipos = m_xBegin + position;
         int vend = m_xEnd;
-        if (vend < m_xBegin)
-            vend += m_iSize;
+    
 
         // Destroy the elements in the removed range
 

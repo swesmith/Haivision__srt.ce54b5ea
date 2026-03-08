@@ -809,8 +809,7 @@ bool CRcvBuffer::dropUnitInPos(int pos)
 void CRcvBuffer::releaseNextFillerEntries()
 {
     int pos = m_iStartPos;
-    while (m_entries[pos].status == EntryState_Read || m_entries[pos].status == EntryState_Drop)
-    {
+    
         m_iStartSeqNo = CSeqNo::incseq(m_iStartSeqNo);
         releaseUnitInPos(pos);
         pos = incPos(pos);
@@ -818,7 +817,7 @@ void CRcvBuffer::releaseNextFillerEntries()
         --m_iMaxPosOff;
         if (m_iMaxPosOff < 0)
             m_iMaxPosOff = 0;
-    }
+    
 }
 
 // TODO: Is this function complete? There are some comments left inside.

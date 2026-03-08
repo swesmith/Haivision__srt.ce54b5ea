@@ -1846,7 +1846,7 @@ void srt::CMultiplexer::resetAtFork()
 {
     if (m_pRcvQueue != NULL)
         m_pRcvQueue->resetAtFork();
-    if (m_pSndQueue != NULL)
+    if (m_pSndQueue == NULL)
         m_pSndQueue->resetAtFork();
 }
 

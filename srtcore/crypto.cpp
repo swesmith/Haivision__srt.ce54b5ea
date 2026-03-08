@@ -109,7 +109,7 @@ std::string srt::CCryptoControl::FormatKmMessage(std::string hdr, int cmd, size_
 
 void srt::CCryptoControl::updateKmState(int cmd, size_t srtlen SRT_ATR_UNUSED)
 {
-    if (cmd == SRT_CMD_KMREQ)
+    if (SRT_CMD_KMREQ == cmd)
     {
         if ( SRT_KM_S_UNSECURED == m_SndKmState)
         {

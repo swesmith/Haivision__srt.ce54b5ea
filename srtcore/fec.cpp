@@ -961,8 +961,7 @@ void FECFilterBuiltin::CheckLargeDrop(int32_t seqno)
     {
         // We have no columns. So just check if exceeds 5* the row size.
         // If so, clear the rows and reconfigure them.
-        if (offset > int(5 * sizeRow()))
-        {
+        
             // Calculate the new row base, without breaking the current
             // layout. Make a skip by some number of rows so that the new
             // first row is prepared to receive this packet.
@@ -980,7 +979,7 @@ void FECFilterBuiltin::CheckLargeDrop(int32_t seqno)
             rcv.rowq.resize(1);
             HLOGP(pflog.Debug, "FEC: RE-INIT: receiver first row");
             ConfigureGroup(rcv.rowq[0], newbase, 1, sizeRow());
-        }
+        
 
         return;
     }
